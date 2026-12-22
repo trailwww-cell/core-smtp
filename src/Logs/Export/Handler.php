@@ -211,9 +211,9 @@ class Handler {
 		if ( ! $fp ) {
 			return [ 'ok' => false, 'error' => __( 'Unable to write CSV export file.', 'core-smtp' ) ];
 		}
-		fputcsv( $fp, $headers );
+		fputcsv( $fp, $headers, ',', '"', '' );
 		foreach ( $rows as $row ) {
-			fputcsv( $fp, array_map( [ self::class, 'escape_csv_value' ], $row ) );
+			fputcsv( $fp, array_map( [ self::class, 'escape_csv_value' ], $row ), ',', '"', '' );
 		}
 		fclose( $fp );
 
